@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  ssh:
+    build: .
+    image: secure-ssh-portfolio:1
+    container_name: secure-ssh-portfolio
+
+    ports:
+      - "127.0.0.1:2223:22"
+
+    volumes:
+      - ./keys/authorized_keys:/home/sshstudent/.ssh/authorized_keys:ro
+      - ssh_hostkeys:/etc/ssh/hostkeys
+
+    restart: unless-stopped
+
+volumes:
+  ssh_hostkeys:
